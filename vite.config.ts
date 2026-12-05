@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
 export default defineConfig({
+  // This repository is deployed as a project site:
+  // https://souravsviswajith.github.io/infralab.github.io/
+  // Keep local development and non-Pages deployments at the root.
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/infralab.github.io/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
