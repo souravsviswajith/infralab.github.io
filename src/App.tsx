@@ -10,8 +10,10 @@ import { PipelineAndIaCPanel } from './components/PipelineAndIaCPanel.tsx';
 import { ObservabilitySecurityPanel } from './components/ObservabilitySecurityPanel.tsx';
 import { LearnerWorkspace } from './components/LearnerWorkspace.tsx';
 import { AiAssistantPanel } from './components/AiAssistantPanel.tsx';
+import { WorkspaceHubPanel } from './components/WorkspaceHubPanel.tsx';
+import { GoogleSignInButton } from './components/GoogleSignInButton.tsx';
 
-type ActiveSection = 'topology' | 'pipelines' | 'telemetry' | 'learning' | 'assistant';
+type ActiveSection = 'topology' | 'pipelines' | 'telemetry' | 'learning' | 'workspace' | 'assistant';
 
 export default function App() {
   const { user, signInWithGoogle, signOut } = useAuth();
@@ -96,6 +98,7 @@ export default function App() {
                 ['pipelines', 'Pipelines'],
                 ['telemetry', 'Telemetry'],
                 ['learning', 'Learning'],
+                ['workspace', 'Workspace'],
                 ['assistant', 'Assistant'],
               ] as const
             ).map(([key, label]) => (
@@ -125,13 +128,7 @@ export default function App() {
                 Sign Out ({user.displayName?.split(' ')[0] || 'Account'})
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => void signInWithGoogle()}
-                className="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 dark:bg-cyan-600 text-white hover:opacity-90 whitespace-nowrap shrink-0"
-              >
-                Sign In with Google
-              </button>
+              <GoogleSignInButton onClick={() => void signInWithGoogle()} />
             )}
           </div>
         </div>
@@ -287,6 +284,7 @@ export default function App() {
               ['pipelines', 'Pipelines'],
               ['telemetry', 'Telemetry'],
               ['learning', 'Learning'],
+              ['workspace', 'Workspace'],
               ['assistant', 'Assistant'],
             ] as const
           ).map(([key, label]) => (
@@ -519,6 +517,13 @@ export default function App() {
             snapshot={snapshot}
             onDispatchCommand={dispatchCommand}
             onRestoredSnapshot={refreshSnapshot}
+          />
+        )}
+
+        {activeSection === 'workspace' && (
+          <WorkspaceHubPanel
+            snapshot={snapshot}
+            onOpenNotebook={() => navigateToSection('learning')}
           />
         )}
 
