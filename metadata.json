@@ -1,5 +1,11 @@
 {
   "name": "InfraLab",
-  "description": "Web application migrated from souravsviswajith/infralab.github.io.",
-  "requestFramePermissions": []
+  "description": "Open-source interactive infrastructure engineering simulation platform for cloud, DevOps, cybersecurity, and observability.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

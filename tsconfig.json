@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@infralab/event-contracts": ["./packages/event-contracts/src/index.ts"],
+      "@infralab/domain-models": ["./packages/domain-models/src/index.ts"],
+      "@infralab/simulation-contracts": ["./packages/simulation-contracts/src/index.ts"],
+      "@infralab/simulation-core": ["./runtime/simulation-core/src/index.ts"],
+      "@infralab/command-runtime": ["./packages/command-runtime/src/index.ts"]
+    }
+  },
+  "include": ["src", "server.ts", "packages", "runtime", "tests"]
+}
