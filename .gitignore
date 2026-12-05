@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+firebase-applet-config.json
+
+# Local development artifacts
+.DS_Store
+Thumbs.db
