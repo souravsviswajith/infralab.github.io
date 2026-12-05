@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Web application migrated from souravsviswajith/infralab.github.io",
+  "description": "Open-source infrastructure engineering simulation platform",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js",
+    "build": "node --check server.js && node --check public/app.js",
     "start": "node server.js",
-    "lint": "node --check server.js"
+    "lint": "node --check server.js && node --check public/app.js"
   },
   "dependencies": {
     "express": "^4.21.2"

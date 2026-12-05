@@ -1,5 +1,5 @@
 {
   "name": "InfraLab",
-  "description": "Web application migrated from souravsviswajith/infralab.github.io.",
+  "description": "An open-source, interactive infrastructure engineering simulation platform for learning, operating and troubleshooting connected IT environments.",
   "requestFramePermissions": []
 }
