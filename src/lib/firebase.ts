@@ -5,10 +5,7 @@ import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-const typedConfig = firebaseConfig as typeof firebaseConfig & { firestoreDatabaseId?: string };
-export const db = typedConfig.firestoreDatabaseId
-  ? getFirestore(app, typedConfig.firestoreDatabaseId)
-  : getFirestore(app);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 
 export const WORKSPACE_SCOPES = [
   'https://www.googleapis.com/auth/drive',
