@@ -1,88 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InfraLab</title>
-  <meta name="description" content="Web application migrated from souravsviswajith/infralab.github.io." />
-  <meta property="og:title" content="InfraLab" />
-  <meta property="og:description" content="Web application migrated from souravsviswajith/infralab.github.io." />
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #fafafa;
-      --fg: #18181b;
-      --muted: #52525b;
-      --border: #e4e4e7;
-      --card: #ffffff;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #09090b;
-        --fg: #f4f4f5;
-        --muted: #a1a1aa;
-        --border: #27272a;
-        --card: #18181b;
-      }
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-    }
-    main {
-      width: 100%;
-      max-width: 640px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0 0 16px;
-      color: var(--muted);
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      padding: 2px 6px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-    a {
-      color: var(--fg);
-      text-underline-offset: 3px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08110f" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Learn cloud, systems, networking, Kubernetes, CI/CD, security and observability in InfraLab, an open-source infrastructure engineering simulation platform." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InfraLab — The whole stack, one living lab" />
+  <meta property="og:description" content="Practice how modern infrastructure works in one connected, open-source simulation. No cloud account or billable resources required." />
+  <title>InfraLab — The whole stack, one living lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <main>
-    <h1>InfraLab</h1>
-    <p>
-      Imported from <code>souravsviswajith/infralab.github.io</code>.
-    </p>
-    <p>
-      The imported repository contained only <code>LICENSE</code> (Apache License 2.0) and no HTML or application source files yet. Add your site files or describe what you want to build next.
-    </p>
-    <p>
-      <a href="/LICENSE">View LICENSE</a>
-    </p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="InfraLab home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3.5 7.2 4.1v8.8L12 20.5l-7.2-4.1V7.6L12 3.5Z" />
+            <path d="M12 3.5v8.7m7.2-4.6L12 12.2 4.8 7.6M12 12.2v8.3" />
+          </svg>
+        </span>
+        <span class="brand-word">infra<span class="brand-accent">lab</span><span class="brand-dot">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#platform">Platform</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#learning">Learning</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/souravsviswajith/infralab.github.io" target="_blank" rel="noopener noreferrer">
+        View repository
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Infrastructure engineering, in simulation</div>
+          <h1 id="hero-title">The whole stack.<br /><span class="accent">One living lab.</span></h1>
+          <p class="hero-lede">Learn how modern systems are designed, deployed, secured and operated—in one connected environment built for safe, hands-on practice.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#console">
+              Try the terminal preview
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
+            </a>
+            <a class="button button-secondary" href="#architecture">Explore the architecture</a>
+          </div>
+          <div class="hero-note" role="group" aria-label="Platform principles">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.2 3.1 3.1L13 4.8" /></svg>No cloud account required</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.2 3.1 3.1L13 4.8" /></svg>No billable resources</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="console-card" id="console" role="region" aria-label="Interactive simulated terminal preview">
+            <div class="console-topbar">
+              <div class="console-brand">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console-title">ops@infralab: ~/workspace</span>
+              </div>
+              <span class="simulation-pill"><span class="status-dot" aria-hidden="true"></span> Simulated preview</span>
+            </div>
+            <div class="terminal-body" id="terminal-output" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Simulated terminal output">
+              <div class="terminal-command"><span class="terminal-prompt">ops@infralab</span><span class="terminal-path">~/platform</span><span class="terminal-dollar">$</span><code>kubectl get pods</code></div>
+              <pre class="terminal-result">NAME                         READY   STATUS    RESTARTS   AGE
+api-7c9d8b6d5f-k2p4m         2/2     Running   0          12m
+worker-6f5d84b7c9-q8n2v     1/1     Running   0          12m
+telemetry-collector-4j6dk    1/1     Running   0          11m</pre>
+              <div class="terminal-command"><span class="terminal-prompt">ops@infralab</span><span class="terminal-path">~/platform</span><span class="terminal-dollar">$</span><code>status</code></div>
+              <pre class="terminal-result">environment   <span class="good">healthy</span>   ·   7 resources   ·   3 active services
+event stream  synced     ·   last change: deployment/api-v2</pre>
+            </div>
+            <form class="terminal-form" id="terminal-form" autocomplete="off">
+              <span class="terminal-dollar" aria-hidden="true">$</span>
+              <label class="sr-only" for="terminal-input">Enter a simulated demo command</label>
+              <input id="terminal-input" name="command" type="text" maxlength="160" placeholder="Try ‘help’ or ‘terraform plan’" spellcheck="false" autocapitalize="off" autocomplete="off" />
+              <button class="terminal-run" type="submit" aria-label="Run simulated command">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
+              </button>
+            </form>
+            <div class="quick-commands" role="group" aria-label="Example terminal commands">
+              <span>try:</span>
+              <button type="button" data-command="status">status</button>
+              <button type="button" data-command="kubectl get pods">kubectl get pods</button>
+              <button type="button" data-command="terraform plan">terraform plan</button>
+            </div>
+            <div class="console-metrics" role="group" aria-label="Example simulation telemetry">
+              <div class="console-metric"><span>Cluster</span><strong><span class="metric-good">●</span> sim-west-01</strong></div>
+              <div class="console-metric"><span>Services</span><strong><span class="metric-good">7 / 7</span> healthy</strong></div>
+              <div class="console-metric"><span>Last event</span><strong>deployment · 4s</strong></div>
+            </div>
+            <p class="console-disclaimer" role="note">Browser-only preview · commands return sample output and never touch infrastructure.</p>
+            <noscript><p class="noscript-note">The terminal preview needs JavaScript. The rest of the page is available without it.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip" role="region" aria-label="InfraLab principles">
+      <div class="container signal-inner">
+        <span class="signal-label">Built for connected learning</span>
+        <div class="signal-list">
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3zM6 2v2m4-2v2M6 7h4m-4 2h2" /></svg>One shared simulation state</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5 13 4v3.8c0 2.7-1.8 4.6-5 5.7-3.2-1.1-5-3-5-5.7V4l5-1.5Z" /><path d="m5.5 7.8 1.7 1.7 3.4-3.4" /></svg>Safe by default</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5" /><path d="M2.5 8h11M8 2.5c1.5 1.5 2.1 3.3 2.1 5.5S9.5 12 8 13.5C6.5 12 5.9 10.2 5.9 8S6.5 4 8 2.5Z" /></svg>Open-source vision</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="platform" aria-labelledby="platform-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">01 / What lives inside</div>
+          <h2 id="platform-title">Real systems are connected.<br /><span class="accent">So is the learning.</span></h2>
+          <p>InfraLab brings the building blocks of modern IT into a shared operational world. Explore a discipline on its own, then follow its effects across the stack.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">01 / INFRA</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M4 7.5 12 12l8-4.5M12 12v9m-4-15 8 4.5" /></svg></span></div>
+            <h3>Infrastructure simulation</h3>
+            <p>Explore compute, storage, networking, virtualization and containers as parts of the same environment.</p>
+            <div class="feature-tags"><span>COMPUTE</span><span>NETWORK</span><span>STORAGE</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">02 / PROVIDERS</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V8l6-4 6 4v11M9 19v-5h6v5M9 9h.01M15 9h.01" /></svg></span></div>
+            <h3>Provider-native concepts</h3>
+            <p>Learn the resource models, interfaces and operational habits used across cloud and enterprise ecosystems.</p>
+            <div class="feature-tags"><span>CLOUD</span><span>ENTERPRISE</span><span>ON-PREM</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">03 / TERMINAL</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3m6 0h4" /></svg></span></div>
+            <h3>Engineering terminal</h3>
+            <p>Practice command-line workflows across simulated Linux and Windows systems, clusters, cloud tools, containers and databases.</p>
+            <div class="feature-tags"><span>LINUX</span><span>DOCKER</span><span>KUBERNETES</span><span>DATABASES</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">04 / DELIVERY</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2" /><circle cx="19" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><path d="M7 6h6a4 4 0 0 1 4 4v6m0-8h-4a4 4 0 0 0-4 4v6H7" /></svg></span></div>
+            <h3>Live pipeline views</h3>
+            <p>Follow job dependencies, streamed logs, deployment states and failures through an execution graph.</p>
+            <div class="feature-tags"><span>JOBS</span><span>LOGS</span><span>DEPLOYMENTS</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">05 / AUTOMATION</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" /><circle cx="12" cy="12" r="4" /><path d="m10.5 12 1 1 2-2" /></svg></span></div>
+            <h3>DevOps &amp; automation</h3>
+            <p>Experiment with CI/CD, infrastructure as code, configuration management and rollout strategies.</p>
+            <div class="feature-tags"><span>TERRAFORM</span><span>ANSIBLE</span><span>CI/CD</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">06 / DEFENSE</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5.2c0 4.3-2.9 7.5-8 9.8-5.1-2.3-8-5.5-8-9.8V6l8-3Z" /><path d="m9 12 2 2 4-4" /></svg></span></div>
+            <h3>Cybersecurity practice</h3>
+            <p>Explore identity, network controls and firewalls, vulnerability assessment, security monitoring and incident response.</p>
+            <div class="feature-tags"><span>IAM</span><span>DETECTION</span><span>RESPONSE</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">07 / OBSERVABILITY</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21" /><path d="M4 4h.01M20 20h.01" /></svg></span></div>
+            <h3>Observability &amp; reliability</h3>
+            <p>Investigate system behavior through synchronized metrics, logs, traces, events, alerts and operational signals.</p>
+            <div class="feature-tags"><span>METRICS</span><span>TRACES</span><span>SLOs</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">08 / KNOWLEDGE</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z" /><path d="M5 17a3 3 0 0 1 3-3h10M9 8h5m-5 3h5" /></svg></span></div>
+            <h3>Living documentation</h3>
+            <p>Generate technical context from the current simulated topology, configuration, execution history and events.</p>
+            <div class="feature-tags"><span>TOPOLOGY</span><span>CHANGELOG</span><span>RUNBOOKS</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-index">09 / LEARNING</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Z" /><path d="M7 11.2v5.3c2.8 2.7 7.2 2.7 10 0v-5.3M21 9v6" /></svg></span></div>
+            <h3>Practical learning space</h3>
+            <p>Bring together guided labs, technical references, notebooks, exercises and assessments.</p>
+            <div class="feature-tags"><span>LABS</span><span>NOTEBOOKS</span><span>ASSESSMENTS</span></div>
+          </article>
+        </div>
+
+        <div class="provider-band">
+          <div>
+            <h3>Recognize the tools and ecosystems you work with.</h3>
+            <p>Provider-inspired simulations preserve familiar operational concepts without connecting to or provisioning third-party infrastructure.</p>
+          </div>
+          <div class="provider-chips" role="group" aria-label="Example technology ecosystems"><span>AWS</span><span>Google Cloud</span><span>Microsoft Azure</span><span>IBM Cloud</span><span>Cisco</span><span>Palo Alto Networks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="architecture-layout">
+          <div>
+            <div class="section-heading">
+              <div class="section-kicker">02 / One authoritative environment</div>
+              <h2 id="architecture-title">Change one thing.<br /><span class="accent">See the whole system respond.</span></h2>
+              <p>InfraLab is designed around one shared simulation state. The terminal, dashboards and pipeline views all act on the same model—so the consequences of an operation stay connected.</p>
+            </div>
+            <div class="flow-diagram" role="list" aria-label="How InfraLab synchronizes operations">
+              <article class="flow-step" role="listitem">
+                <span class="flow-count">01</span>
+                <h3>Operate</h3>
+                <p>Terminal, dashboards and pipelines</p>
+              </article>
+              <article class="flow-step" role="listitem">
+                <span class="flow-count">02</span>
+                <h3>Update shared state</h3>
+                <p>Resources, services and configuration</p>
+              </article>
+              <article class="flow-step" role="listitem">
+                <span class="flow-count">03</span>
+                <h3>Emit events</h3>
+                <p>Changes, executions and failures</p>
+              </article>
+              <article class="flow-step" role="listitem">
+                <span class="flow-count">04</span>
+                <h3>Understand impact</h3>
+                <p>Topology, telemetry, history and docs</p>
+              </article>
+            </div>
+          </div>
+          <aside class="architecture-aside">
+            <blockquote>Not just what changed.<br /><span>What did it affect?</span></blockquote>
+            <p>Follow a command from the resource it changes to the dependent service, pipeline, alert or learning note it touches. Explore topology and execution flows in the browser, with optional Unreal Engine visualization.</p>
+            <div class="architecture-caption"><span class="status-dot" aria-hidden="true"></span> SHARED MODEL · SYNCHRONIZED VIEWS</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learning" aria-labelledby="learning-title">
+      <div class="container learning-section">
+        <div class="learning-copy">
+          <div class="section-kicker">03 / Learn through operations</div>
+          <h2 id="learning-title">From first command to <span class="accent">root cause.</span></h2>
+          <p>Build intuition by trying a change, observing its effects and tracing what happened. InfraLab is for students, developers, system administrators, DevOps engineers, security professionals and curious builders.</p>
+          <div class="audience-line" role="group" aria-label="Designed for"><span>Students</span><span>Developers</span><span>Sysadmins</span><span>DevOps</span><span>Security</span></div>
+        </div>
+        <div class="learning-loop" role="list" aria-label="A typical hands-on learning loop">
+          <article class="loop-card" role="listitem">
+            <span class="loop-number">01</span>
+            <div><h3>Explore the environment</h3><p>Map the services, resources and relationships already in place.</p></div>
+            <span class="loop-arrow" aria-hidden="true">↘</span>
+          </article>
+          <article class="loop-card" role="listitem">
+            <span class="loop-number">02</span>
+            <div><h3>Make an operational change</h3><p>Run a command, adjust configuration or ship a pipeline update.</p></div>
+            <span class="loop-arrow" aria-hidden="true">↘</span>
+          </article>
+          <article class="loop-card" role="listitem">
+            <span class="loop-number">03</span>
+            <div><h3>Trace the result</h3><p>Connect execution logs, telemetry, events and dependent systems.</p></div>
+            <span class="loop-arrow" aria-hidden="true">↘</span>
+          </article>
+          <article class="loop-card" role="listitem">
+            <span class="loop-number">04</span>
+            <div><h3>Keep the knowledge</h3><p>Review the run history and documentation shaped by the environment.</p></div>
+            <span class="loop-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="safe-title">
+      <div class="safe-panel">
+        <div>
+          <div class="section-kicker">Designed to be accessible</div>
+          <h2 id="safe-title">Practice boldly.<br />Keep production out of it.</h2>
+          <p>The core learning experience is intended to work without paid cloud subscriptions, mandatory external infrastructure or real cloud provisioning. Optional local execution and integrations can extend the lab, but they are not prerequisites for learning the fundamentals.</p>
+        </div>
+        <div class="safe-stamp" role="img" aria-label="Simulated environment, no cloud required"><span><strong>SIM</strong>no cloud<br />required</span></div>
+      </div>
+    </section>
+
+    <section class="closing-section" aria-labelledby="closing-title">
+      <div class="container">
+        <div class="closing-card">
+          <div class="closing-copy">
+            <div class="section-kicker">An open-source project in the making</div>
+            <h2 id="closing-title">Bring the whole lab within reach.</h2>
+            <p>InfraLab’s vision is an interactive place to learn how modern systems are designed, deployed, operated, secured and maintained—together.</p>
+          </div>
+          <div class="closing-action">
+            <a class="button button-primary" href="https://github.com/souravsviswajith/infralab.github.io" target="_blank" rel="noopener noreferrer">
+              Explore the project
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 7.2 4.1v8.8L12 20.5l-7.2-4.1V7.6L12 3.5Z" /><path d="M12 3.5v8.7m7.2-4.6L12 12.2 4.8 7.6M12 12.2v8.3" /></svg></span>
+        <span>InfraLab <span class="footer-context">· infrastructure, in simulation</span></span>
+      </a>
+      <div class="footer-meta">
+        <span>Open source</span>
+        <a href="/LICENSE">GPL-3.0 license</a>
+        <a href="https://github.com/souravsviswajith/infralab.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="container footer-note">Provider names are used to describe inspired concepts. InfraLab simulates environments; it does not provision or operate real third-party cloud infrastructure.</div>
+  </footer>
 </body>
 </html>
