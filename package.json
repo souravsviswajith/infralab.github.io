@@ -6,10 +6,11 @@
   "description": "Web application migrated from souravsviswajith/infralab.github.io",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build",
+    "build": "bun run check:firebase-config && vite build",
     "start": "NODE_ENV=production tsx server.ts",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:firebase-config": "node scripts/check-firebase-config.mjs"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
